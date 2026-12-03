@@ -1,0 +1,104 @@
+<svg width="68" height="68" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g-bar" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#f5a623"/>
+      <stop offset="100%" stop-color="#f5c842"/>
+    </linearGradient>
+    <linearGradient id="g-trend" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e8650a"/>
+      <stop offset="100%" stop-color="#f5c842"/>
+    </linearGradient>
+
+    <style>
+      @keyframes spinCW {
+        to { transform: rotate(360deg); }
+      }
+      @keyframes pulse {
+        0%, 100% { transform: scale(1);    opacity: 1;  }
+        50%       { transform: scale(1.25); opacity: .45; }
+      }
+      @keyframes barGrow {
+        0%, 100% { transform: scaleY(.4); }
+        50%      { transform: scaleY(1);  }
+      }
+      @keyframes scanLine {
+        0%   { transform: translateY(0);    opacity: 1; }
+        100% { transform: translateY(28px); opacity: 0; }
+      }
+
+      .spin1 {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: spinCW 9s linear infinite;
+      }
+      .p1 {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pulse 2s ease-in-out infinite;
+      }
+      .p2 {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pulse 2s ease-in-out infinite .65s;
+      }
+      .p3 {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pulse 2s ease-in-out infinite 1.30s;
+      }
+      .bar1 {
+        transform-box: fill-box;
+        transform-origin: bottom;
+        animation: barGrow 1.8s ease-in-out infinite;
+      }
+      .bar2 {
+        transform-box: fill-box;
+        transform-origin: bottom;
+        animation: barGrow 1.8s ease-in-out infinite .4s;
+      }
+      .bar3 {
+        transform-box: fill-box;
+        transform-origin: bottom;
+        animation: barGrow 1.8s ease-in-out infinite .8s;
+      }
+      .bar4 {
+        transform-box: fill-box;
+        transform-origin: bottom;
+        animation: barGrow 1.8s ease-in-out infinite 1.2s;
+      }
+      .scan {
+        animation: scanLine 2s ease-in-out infinite;
+      }
+    </style>
+  </defs>
+
+  <!-- Spinning dashed outer ring -->
+  <circle cx="34" cy="34" r="32" stroke="#f5a623" stroke-width="1.2" stroke-dasharray="5 6" opacity=".28" class="spin1"/>
+
+  <!-- Axes -->
+  <line x1="10" y1="54" x2="62" y2="54" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>
+  <line x1="10" y1="10" x2="10" y2="54" stroke="#f5a623" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>
+
+  <!-- Bars — growing from bottom -->
+  <rect x="15" y="34" width="8" height="20" rx="3" fill="url(#g-bar)" class="bar1"/>
+  <rect x="27" y="24" width="8" height="30" rx="3" fill="url(#g-bar)" class="bar2"/>
+  <rect x="39" y="18" width="8" height="36" rx="3" fill="url(#g-bar)" class="bar3"/>
+  <rect x="51" y="28" width="8" height="26" rx="3" fill="url(#g-bar)" class="bar4"/>
+
+  <!-- Trend line -->
+  <polyline points="19,32 31,22 43,14 55,24"
+    stroke="url(#g-trend)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Trend data-point dots — pulsing -->
+  <circle cx="19" cy="32" r="3.5" fill="#f5a623" class="p1"/>
+  <circle cx="31" cy="22" r="3.5" fill="#f77f00" class="p2"/>
+  <circle cx="43" cy="14" r="3.5" fill="#f5a623" class="p3"/>
+  <circle cx="55" cy="24" r="3.5" fill="#f77f00" class="p1"/>
+
+  <!-- Scan line sweeping down -->
+  <line x1="10" y1="10" x2="62" y2="10" stroke="#f5c842" stroke-width="1.5" opacity=".45" class="scan"/>
+
+  <!-- Up-arrow badge -->
+  <circle cx="55" cy="10" r="7" fill="#e8650a"/>
+  <text x="51.5" y="14" font-family="monospace" font-size="9" fill="white" font-weight="900">↑</text>
+</svg>

@@ -1,0 +1,114 @@
+<svg width="68" height="68" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="g-brain" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f5c842"/>
+      <stop offset="100%" stop-color="#f77f00"/>
+    </radialGradient>
+
+    <style>
+      @keyframes spinCW {
+        to { transform: rotate(360deg); }
+      }
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50%       { transform: scale(1.25); opacity: .45; }
+      }
+      @keyframes dataFlow {
+        0%   { stroke-dashoffset: 80; opacity: 1; }
+        100% { stroke-dashoffset: 0;  opacity: .3; }
+      }
+      @keyframes gearSpin {
+        to { transform: rotate(360deg); }
+      }
+
+      .spin3 {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: spinCW 14s linear infinite;
+      }
+      .p1 {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pulse 2s ease-in-out infinite;
+      }
+      .p2 {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pulse 2s ease-in-out infinite .65s;
+      }
+      .p3 {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pulse 2s ease-in-out infinite 1.30s;
+      }
+      .df1 {
+        stroke-dasharray: 20 60;
+        animation: dataFlow 1.6s linear infinite;
+      }
+      .df2 {
+        stroke-dasharray: 20 60;
+        animation: dataFlow 1.6s linear infinite .55s;
+      }
+      .df3 {
+        stroke-dasharray: 20 60;
+        animation: dataFlow 1.6s linear infinite 1.10s;
+      }
+      .gear {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: gearSpin 5s linear infinite;
+      }
+    </style>
+  </defs>
+
+  <!-- Spinning dashed outer ring -->
+  <circle cx="34" cy="34" r="32" stroke="#f5a623" stroke-width="1.2" stroke-dasharray="5 6" opacity=".35" class="spin3"/>
+
+  <!-- Left brain lobe -->
+  <path d="M34 14 Q22 14 18 22 Q14 30 16 38 Q14 46 20 50 Q26 54 34 52"
+        stroke="url(#g-brain)" stroke-width="3" fill="rgba(245,166,35,.09)" stroke-linecap="round"/>
+
+  <!-- Right brain lobe -->
+  <path d="M34 14 Q46 14 50 22 Q54 30 52 38 Q54 46 48 50 Q42 54 34 52"
+        stroke="url(#g-brain)" stroke-width="3" fill="rgba(245,166,35,.09)" stroke-linecap="round"/>
+
+  <!-- Center divider line -->
+  <line x1="34" y1="14" x2="34" y2="52" stroke="#f77f00" stroke-width="1.5" stroke-dasharray="3 3" opacity=".55"/>
+
+  <!-- Neural nodes — pulsing -->
+  <circle cx="24" cy="28" r="3.5" fill="#f5a623" class="p1"/>
+  <circle cx="44" cy="28" r="3.5" fill="#f5a623" class="p2"/>
+  <circle cx="22" cy="40" r="3"   fill="#f77f00" class="p3"/>
+  <circle cx="46" cy="40" r="3"   fill="#f77f00" class="p1"/>
+
+  <!-- Center hub -->
+  <circle cx="34" cy="34" r="4.5" fill="url(#g-brain)"/>
+
+  <!-- Data-flow lines -->
+  <line x1="24" y1="28" x2="34" y2="34" stroke="#f5a623" stroke-width="1.5" opacity=".5" class="df1"/>
+  <line x1="44" y1="28" x2="34" y2="34" stroke="#f5a623" stroke-width="1.5" opacity=".5" class="df2"/>
+  <line x1="22" y1="40" x2="34" y2="34" stroke="#f77f00" stroke-width="1.5" opacity=".5" class="df3"/>
+  <line x1="46" y1="40" x2="34" y2="34" stroke="#f77f00" stroke-width="1.5" opacity=".5" class="df1"/>
+
+  <!-- Spinning gear (bottom-right) -->
+  <g transform="translate(44,44)">
+    <g class="gear">
+      <circle cx="10" cy="10" r="5.5" stroke="#f5a623" stroke-width="2.5" fill="rgba(245,166,35,.15)"/>
+      <circle cx="10" cy="10" r="2.2" fill="#f5a623"/>
+      <rect x="9"    y="1"    width="2" height="3.5" rx="1" fill="#f5a623"/>
+      <rect x="9"    y="15.5" width="2" height="3.5" rx="1" fill="#f5a623"/>
+      <rect x="1"    y="9"    width="3.5" height="2" rx="1" fill="#f5a623"/>
+      <rect x="15.5" y="9"    width="3.5" height="2" rx="1" fill="#f5a623"/>
+      <rect x="3"  y="3"  width="2.5" height="2" rx="1" fill="#f5a623" transform="rotate(45,4,4)"/>
+      <rect x="14" y="14" width="2.5" height="2" rx="1" fill="#f5a623" transform="rotate(45,15,15)"/>
+      <rect x="14" y="3"  width="2.5" height="2" rx="1" fill="#f5a623" transform="rotate(-45,15,4)"/>
+      <rect x="3"  y="14" width="2.5" height="2" rx="1" fill="#f5a623" transform="rotate(-45,4,15)"/>
+    </g>
+  </g>
+
+  <!-- Wave path -->
+  <path d="M8 56 Q16 52 24 56 Q32 60 40 54" stroke="#e8650a" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
+
+  <!-- Arrow tip -->
+  <polygon points="40,50 44,56 36,56" fill="#e8650a" opacity=".7"/>
+</svg>

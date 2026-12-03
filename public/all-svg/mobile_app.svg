@@ -1,0 +1,54 @@
+<svg width="68" height="68" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      @keyframes spinCCW {
+        to { transform: rotate(-360deg); }
+      }
+      @keyframes pulse {
+        0%, 100% { transform: scale(1);    opacity: 1;  }
+        50%       { transform: scale(1.25); opacity: .45; }
+      }
+      .spin2 {
+        animation: spinCCW 7s linear infinite;
+      }
+      .p1 {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pulse 2s ease-in-out infinite;
+      }
+    </style>
+  </defs>
+
+  <!-- Phone body — transparent fill -->
+  <rect x="18" y="6"  width="32" height="56" rx="9" fill="none" stroke="#f5a623" stroke-width="3"/>
+
+  <!-- Notch -->
+  <rect x="27" y="12" width="14" height="5" rx="2.5" fill="#f5a623"/>
+
+  <!-- Screen area — transparent -->
+  <rect x="21" y="21" width="26" height="34" rx="5" fill="none"/>
+
+  <!-- Home bar -->
+  <rect x="29" y="57" width="10" height="2.5" rx="1.25" fill="#f5a623"/>
+
+  <!-- App grid tiles -->
+  <rect x="23" y="23" width="10" height="10" rx="3.5" fill="#f77f00"/>
+  <rect x="35" y="23" width="10" height="10" rx="3.5" fill="#f5a623"/>
+  <rect x="23" y="35" width="10" height="10" rx="3.5" fill="#e8650a"/>
+  <rect x="35" y="35" width="10" height="10" rx="3.5" fill="#f77f00" opacity=".75"/>
+
+  <!-- Icons inside tiles -->
+  <circle cx="28" cy="28" r="3.5" stroke="white" stroke-width="1.4" fill="none"/>
+  <line x1="24.5" y1="28" x2="31.5" y2="28" stroke="white" stroke-width="1.3"/>
+  <polygon points="37.5,25 37.5,31 43,28" fill="white"/>
+  <path d="M28 36.5l1.2 2.5h2.7l-2.1 1.7.8 2.8-2.6-1.7-2.6 1.7.8-2.8-2.1-1.7h2.7z" fill="white"/>
+
+  <!-- Signal arcs -->
+  <path d="M52 26 Q59 34 52 42" stroke="#f5a623" stroke-width="2.8" fill="none" stroke-linecap="round" opacity=".8"/>
+  <path d="M56 20 Q67 34 56 48" stroke="#f5a623" stroke-width="2"   fill="none" stroke-linecap="round" opacity=".4"/>
+
+  <!-- Orbiting dot -->
+  <g class="spin2" style="transform-origin:34px 34px">
+    <circle cx="34" cy="2" r="4" fill="#f5a623" class="p1"/>
+  </g>
+</svg>

@@ -1,0 +1,118 @@
+<svg width="68" height="68" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g-node" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5a623"/>
+      <stop offset="100%" stop-color="#e8650a"/>
+    </linearGradient>
+    <linearGradient id="g-shd" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f5a623" stop-opacity=".18"/>
+      <stop offset="100%" stop-color="#e8650a" stop-opacity=".08"/>
+    </linearGradient>
+
+    <style>
+      @keyframes spinCW { to { transform: rotate(360deg); } }
+      @keyframes pulse {
+        0%, 100% { transform: scale(1);    opacity: 1;  }
+        50%       { transform: scale(1.25); opacity: .45; }
+      }
+      @keyframes dataFlow {
+        0%   { stroke-dashoffset: 80; opacity: 1;  }
+        100% { stroke-dashoffset: 0;  opacity: .3; }
+      }
+      @keyframes rise {
+        0%   { transform: translateY(0);     opacity: 1; }
+        100% { transform: translateY(-18px); opacity: 0; }
+      }
+      @keyframes lockBounce {
+        0%, 100% { transform: translateY(0);  }
+        30%       { transform: translateY(-4px); }
+        60%       { transform: translateY(2px);  }
+      }
+      @keyframes shieldPulse {
+        0%, 100% { transform: scale(1);    opacity: 1; }
+        50%       { transform: scale(1.08); opacity: .7; }
+      }
+
+      .spin3 {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: spinCW 14s linear infinite;
+      }
+      .shield {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: shieldPulse 2.2s ease-in-out infinite;
+      }
+      .lock {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: lockBounce 2.5s ease-in-out infinite;
+      }
+      .p1 {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pulse 2s ease-in-out infinite;
+      }
+      .p2 {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pulse 2s ease-in-out infinite .65s;
+      }
+      .p3 {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pulse 2s ease-in-out infinite 1.30s;
+      }
+      .df1 {
+        stroke-dasharray: 20 60;
+        animation: dataFlow 1.6s linear infinite;
+      }
+      .df2 {
+        stroke-dasharray: 20 60;
+        animation: dataFlow 1.6s linear infinite .55s;
+      }
+      .df3 {
+        stroke-dasharray: 20 60;
+        animation: dataFlow 1.6s linear infinite 1.10s;
+      }
+      .r1 { animation: rise 2s ease-in-out infinite; }
+      .r2 { animation: rise 2s ease-in-out infinite .65s; }
+      .r3 { animation: rise 2s ease-in-out infinite 1.30s; }
+    </style>
+  </defs>
+
+  <!-- Outer spinning dashed ring -->
+  <circle cx="34" cy="34" r="32" stroke="#f5a623" stroke-width="1.2" stroke-dasharray="5 6" opacity=".28" class="spin3"/>
+
+  <!-- Shield -->
+  <path d="M34 8 L54 16 L54 36 Q54 52 34 62 Q14 52 14 36 L14 16 Z"
+        fill="url(#g-shd)" stroke="#f5a623" stroke-width="2.8" stroke-linejoin="round" class="shield"/>
+
+  <!-- Lock body -->
+  <rect x="26" y="32" width="16" height="14" rx="4" fill="#f77f00" class="lock"/>
+
+  <!-- Lock shackle -->
+  <path d="M29 32 L29 27 Q29 22 34 22 Q39 22 39 27 L39 32"
+        stroke="#f5a623" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- Keyhole -->
+  <circle cx="34" cy="38" r="2.5" fill="white" opacity=".9"/>
+  <rect x="33" y="40" width="2" height="3" rx="1" fill="white" opacity=".9"/>
+
+  <!-- Corner nodes — pulsing -->
+  <circle cx="14" cy="14" r="4.5" fill="url(#g-node)" class="p1"/>
+  <circle cx="54" cy="14" r="4.5" fill="url(#g-node)" class="p3"/>
+  <circle cx="8"  cy="44" r="3.5" fill="#f77f00"       class="p2"/>
+  <circle cx="60" cy="44" r="3.5" fill="#f77f00"       class="p1"/>
+
+  <!-- Data-flow lines -->
+  <line x1="18" y1="14" x2="28" y2="22" stroke="#f5a623" stroke-width="1.8" class="df1" opacity=".7"/>
+  <line x1="50" y1="14" x2="40" y2="22" stroke="#f5a623" stroke-width="1.8" class="df2" opacity=".7"/>
+  <line x1="11" y1="42" x2="22" y2="36" stroke="#f77f00" stroke-width="1.5" class="df3" opacity=".6"/>
+  <line x1="57" y1="42" x2="46" y2="36" stroke="#f77f00" stroke-width="1.5" class="df1" opacity=".6"/>
+
+  <!-- Rising particles at bottom -->
+  <circle cx="24" cy="58" r="3.5" fill="#f5a623" class="r1"/>
+  <circle cx="34" cy="62" r="3"   fill="#f77f00" class="r2"/>
+  <circle cx="44" cy="58" r="3.5" fill="#e8650a" class="r3"/>
+</svg>

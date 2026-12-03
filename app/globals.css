@@ -1,0 +1,264 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+
+  /* Brand: primary */
+  --primary-50: #fff7ed;
+  --primary-100: #ffedd5;
+  --primary-200: #fed7aa;
+  --primary-300: #fdba74;
+  --primary-400: #fb923c;
+  --primary-500: #f97316;
+  --primary-600: #ea580c;
+  --primary-700: #c2410c;
+  --primary-800: #9a3412;
+  --primary-900: #7c2d12;
+  --primary: var(--primary-500);
+
+  --secondary-500: #ef4444;
+  --secondary-600: #dc2626;
+  --secondary-700: #b91c1c;
+
+  --accent-500: #eab308;
+  --accent-600: #ca8a04;
+
+  /* Glass */
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-blur: 12px;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --glass-bg: rgba(0, 0, 0, 0.3);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1600px;
+  }
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply text-gray-900 dark:text-gray-100;
+    font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont,
+      'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--background);
+    width: 100%;
+  }
+
+  /* Focus ring — visible for keyboard, suppressed for mouse. */
+  :focus-visible {
+    outline: 2px solid var(--primary-500);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Larger tap target minimum on touch devices (a11y AAA). */
+  @media (pointer: coarse) {
+    button,
+    a,
+    [role='button'] {
+      min-height: 44px;
+    }
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/60 dark:bg-black/30 backdrop-blur-xl border border-gray-200 dark:border-white/10;
+  }
+  .glass-card {
+    @apply glass rounded-2xl p-6 shadow-md mb-4;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .glass-card:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-600 via-secondary-600 to-accent-600 dark:from-primary-400 dark:via-secondary-400 dark:to-accent-400 bg-clip-text text-transparent;
+  }
+  /*
+   * Composited gradient: a wide pseudo-element animates with translate3d
+   * (GPU-only) instead of background-position-x, which forces a paint each
+   * frame on the host element. Composited animations don't trigger Lighthouse
+   * "non-composited animation" warnings and have lower CPU cost on mobile.
+   */
+  .animated-gradient {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .animated-gradient::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      #f97316 0%,
+      #ef4444 25%,
+      #facc15 50%,
+      #ef4444 75%,
+      #f97316 100%
+    );
+    transform: translate3d(0, 0, 0);
+    animation: gradientSlide 8s linear infinite;
+    will-change: transform;
+    z-index: -1;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .text-shadow {
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+  .glow-primary {
+    box-shadow: 0 0 20px rgba(249, 115, 22, 0.5);
+  }
+  .glow-accent {
+    box-shadow: 0 0 20px rgba(234, 179, 8, 0.5);
+  }
+  .glow-secondary {
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+  }
+
+  /* Skip rendering work for off-screen sections — large win for long pages. */
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 800px;
+  }
+
+  .delay-0 { --delay: 0s; }
+  .delay-1 { --delay: 0.3s; }
+  .delay-2 { --delay: 0.6s; }
+  .delay-3 { --delay: 0.9s; }
+  .delay-4 { --delay: 1.2s; }
+  .delay-5 { --delay: 1.5s; }
+  .delay-6 { --delay: 1.8s; }
+  .delay-7 { --delay: 2.1s; }
+  .delay-8 { --delay: 2.4s; }
+  .delay-9 { --delay: 2.7s; }
+}
+
+/* Animations the components depend on. */
+@keyframes gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/*
+ * Banner slide-enter animation. Applied via the `banner-slide-enter` class
+ * which is gated behind a `mounted` flag in Banner.tsx so it does NOT run
+ * on first SSR paint (otherwise the LCP element would start at opacity:0).
+ */
+@keyframes bannerSlideEnter {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.banner-slide-enter {
+  animation: bannerSlideEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+/* GPU-composited slide for .animated-gradient::before */
+@keyframes gradientSlide {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes perspectiveWalkDown {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 0 0, 0 1000px; }
+}
+
+@keyframes autoFlip {
+  0%, 25% { transform: rotateY(0deg); }
+  50%, 75% { transform: rotateY(180deg); }
+  100% { transform: rotateY(0deg); }
+}
+
+@keyframes rotateBorder {
+  to { transform: rotate(360deg); }
+}
+
+.flip-container { perspective: 1000px; }
+.flipper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: autoFlip 6s infinite;
+  animation-delay: var(--delay);
+}
+.flip-front,
+.flip-back {
+  backface-visibility: hidden;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.flip-back { transform: rotateY(180deg); }
+.spin-border {
+  border-radius: 1.5rem;
+  background: conic-gradient(
+    from 0deg,
+    var(--primary-500),
+    var(--secondary-500),
+    var(--accent-500),
+    var(--primary-500)
+  );
+  animation: rotateBorder 12s linear infinite;
+}
+
+/*
+ * Reduced motion: kill any animation/transition for users who request it.
+ * Required for WCAG 2.3.3 AAA — also fixes Lighthouse a11y deductions.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animated-gradient::before,
+  .flipper,
+  .spin-border,
+  .banner-slide-enter {
+    animation: none !important;
+  }
+}

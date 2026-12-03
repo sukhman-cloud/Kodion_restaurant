@@ -1,0 +1,105 @@
+<svg width="68" height="68" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g-l1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f5a623"/>
+      <stop offset="100%" stop-color="#f5c842"/>
+    </linearGradient>
+    <linearGradient id="g-l2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f77f00"/>
+      <stop offset="100%" stop-color="#e8650a"/>
+    </linearGradient>
+
+    <style>
+      @keyframes spinCCW {
+        to { transform: rotate(-360deg); }
+      }
+      @keyframes pulse {
+        0%, 100% { transform: scale(1);    opacity: 1;  }
+        50%       { transform: scale(1.25); opacity: .45; }
+      }
+      @keyframes dataFlow {
+        0%   { stroke-dashoffset: 80; opacity: 1;  }
+        100% { stroke-dashoffset: 0;  opacity: .3; }
+      }
+
+      .spin2 {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: spinCCW 7s linear infinite;
+      }
+      .p1 {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pulse 2s ease-in-out infinite;
+      }
+      .p2 {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pulse 2s ease-in-out infinite .65s;
+      }
+      .p3 {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pulse 2s ease-in-out infinite 1.30s;
+      }
+      .df1 {
+        stroke-dasharray: 20 60;
+        animation: dataFlow 1.6s linear infinite;
+      }
+      .df2 {
+        stroke-dasharray: 20 60;
+        animation: dataFlow 1.6s linear infinite .55s;
+      }
+      .df3 {
+        stroke-dasharray: 20 60;
+        animation: dataFlow 1.6s linear infinite 1.10s;
+      }
+    </style>
+  </defs>
+
+  <!-- Spinning dashed outer ring -->
+  <circle cx="34" cy="34" r="32" stroke="#f5a623" stroke-width="1.2" stroke-dasharray="5 6" opacity=".32" class="spin2"/>
+
+  <!-- Layer 1 nodes (left) -->
+  <circle cx="12" cy="22" r="4.5" fill="url(#g-l1)" class="p1"/>
+  <circle cx="12" cy="34" r="4.5" fill="url(#g-l1)" class="p2"/>
+  <circle cx="12" cy="46" r="4.5" fill="url(#g-l1)" class="p3"/>
+
+  <!-- Layer 2 nodes -->
+  <circle cx="28" cy="18" r="4" fill="#f5a623" class="p2"/>
+  <circle cx="28" cy="30" r="4" fill="#f5a623" class="p3"/>
+  <circle cx="28" cy="42" r="4" fill="#f5a623" class="p1"/>
+  <circle cx="28" cy="54" r="4" fill="#f5a623" class="p2"/>
+
+  <!-- Layer 3 nodes -->
+  <circle cx="44" cy="22" r="4" fill="#f77f00" class="p3"/>
+  <circle cx="44" cy="34" r="4" fill="#f77f00" class="p1"/>
+  <circle cx="44" cy="46" r="4" fill="#f77f00" class="p2"/>
+
+  <!-- Layer 4 nodes (right) -->
+  <circle cx="58" cy="26" r="4.5" fill="url(#g-l2)" class="p1"/>
+  <circle cx="58" cy="42" r="4.5" fill="url(#g-l2)" class="p3"/>
+
+  <!-- Connections: Layer 1 → Layer 2 -->
+  <line x1="16" y1="22" x2="24" y2="18" stroke="#f5a623" stroke-width="1" opacity=".4" class="df1"/>
+  <line x1="16" y1="22" x2="24" y2="30" stroke="#f5a623" stroke-width="1" opacity=".4" class="df2"/>
+  <line x1="16" y1="34" x2="24" y2="18" stroke="#f5a623" stroke-width="1" opacity=".4" class="df3"/>
+  <line x1="16" y1="34" x2="24" y2="30" stroke="#f5a623" stroke-width="1" opacity=".5" class="df1"/>
+  <line x1="16" y1="34" x2="24" y2="42" stroke="#f5a623" stroke-width="1" opacity=".4" class="df2"/>
+  <line x1="16" y1="46" x2="24" y2="42" stroke="#f5a623" stroke-width="1" opacity=".4" class="df3"/>
+  <line x1="16" y1="46" x2="24" y2="54" stroke="#f5a623" stroke-width="1" opacity=".4" class="df1"/>
+
+  <!-- Connections: Layer 2 → Layer 3 -->
+  <line x1="32" y1="18" x2="40" y2="22" stroke="#f77f00" stroke-width="1" opacity=".4" class="df2"/>
+  <line x1="32" y1="30" x2="40" y2="22" stroke="#f77f00" stroke-width="1" opacity=".4" class="df3"/>
+  <line x1="32" y1="30" x2="40" y2="34" stroke="#f77f00" stroke-width="1" opacity=".5" class="df1"/>
+  <line x1="32" y1="42" x2="40" y2="34" stroke="#f77f00" stroke-width="1" opacity=".4" class="df2"/>
+  <line x1="32" y1="42" x2="40" y2="46" stroke="#f77f00" stroke-width="1" opacity=".4" class="df3"/>
+  <line x1="32" y1="54" x2="40" y2="46" stroke="#f77f00" stroke-width="1" opacity=".4" class="df1"/>
+
+  <!-- Connections: Layer 3 → Layer 4 -->
+  <line x1="48" y1="22" x2="54" y2="26" stroke="#e8650a" stroke-width="1.5" opacity=".65" class="df2"/>
+  <line x1="48" y1="34" x2="54" y2="26" stroke="#e8650a" stroke-width="1.5" opacity=".65" class="df3"/>
+  <line x1="48" y1="34" x2="54" y2="42" stroke="#e8650a" stroke-width="1.5" opacity=".65" class="df1"/>
+  <line x1="48" y1="46" x2="54" y2="42" stroke="#e8650a" stroke-width="1.5" opacity=".65" class="df2"/>
+</svg>

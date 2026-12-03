@@ -1,0 +1,742 @@
+/*
+ * Restaurant landing page.
+ *
+ * The page's markup (markup.ts) carries its own inline styles, written for a
+ * page with no other stylesheet. Everything below is scoped to the page's root
+ * element, .kdl, and does three jobs:
+ *
+ *   1. keeps the site's global styles out of the page, so the markup renders
+ *      the way it was designed;
+ *   2. holds the few rules the design keeps in a stylesheet: the phone and
+ *      wide-screen switch, the selected-state colours and the animations;
+ *   3. carries the design's motion and style layer (the end of this file).
+ *      The parts that need script are in _components/motion.ts.
+ *
+ * Nothing here applies on any other page.
+ */
+
+/* ── The site's own chrome ──────────────────────────────────────────────── */
+
+/* This page has its own header and footer. The site-wide ones, the back to top
+   button and the cursor ring are hidden while this page is open. */
+body:has(.kdl) > header,
+body:has(.kdl) > footer,
+body:has(.kdl) > button[aria-label="Back to top"],
+body:has(.kdl) > div.pointer-events-none.fixed[aria-hidden="true"] {
+  display: none;
+}
+
+body:has(.kdl) {
+  background: #ffffff;
+}
+
+html:has(.kdl) {
+  scroll-padding-top: 12px;
+}
+
+/* ── A clean slate inside the page ──────────────────────────────────────── */
+
+.kdl {
+  /* Start from browser defaults, not from the site's body styles. */
+  all: initial;
+  display: block;
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+
+  /* Colours of whatever is selected. The page script updates these. */
+  --tb0: #f97316;
+  --tb1: #e5e7eb;
+  --tb2: #e5e7eb;
+  --tb3: #e5e7eb;
+  --tb4: #e5e7eb;
+  --tb5: #e5e7eb;
+  --tb6: #e5e7eb;
+  --tb7: #e5e7eb;
+  --tb8: #e5e7eb;
+  --rb0: #111827;
+  --rf0: #ffffff;
+  --rs0: #d1d5db;
+  --rb1: #ffffff;
+  --rf1: #111827;
+  --rs1: #4b5563;
+  --rb2: #ffffff;
+  --rf2: #111827;
+  --rs2: #4b5563;
+  --rb3: #ffffff;
+  --rf3: #111827;
+  --rs3: #4b5563;
+  --rb4: #ffffff;
+  --rf4: #111827;
+  --rs4: #4b5563;
+  --rb5: #ffffff;
+  --rf5: #111827;
+  --rs5: #4b5563;
+  --rb6: #ffffff;
+  --rf6: #111827;
+  --rs6: #4b5563;
+  --rb7: #ffffff;
+  --rf7: #111827;
+  --rs7: #4b5563;
+  --rb8: #ffffff;
+  --rf8: #111827;
+  --rs8: #4b5563;
+  --bb0: #ffffff;
+  --bf0: #111827;
+  --bb1: #111827;
+  --bf1: #ffffff;
+  --bb2: #ffffff;
+  --bf2: #111827;
+  --bb3: #ffffff;
+  --bf3: #111827;
+  --bb4: #ffffff;
+  --bf4: #111827;
+  --lb0: #e5e7eb;
+  --lb1: #f97316;
+  --lb2: #e5e7eb;
+  --d0: #111827;
+  --d1: #e7b98a;
+  --d2: #e7b98a;
+}
+
+/* Undo the site's resets (box-sizing, margins, link and button styles) for
+   every HTML element in the page. Icons are left alone: their size and colour
+   come from attributes, which this would remove. */
+.kdl :not(svg, svg *) {
+  all: revert;
+}
+
+.kdl svg {
+  display: inline;
+  vertical-align: baseline;
+}
+
+/* ── The design's own rules ─────────────────────────────────────────────── */
+
+.kdl a {
+  color: #c2410c;
+}
+
+.kdl a:hover {
+  color: #9a3412;
+}
+
+.kdl h1,
+.kdl h2,
+.kdl h3,
+.kdl p {
+  margin: 0;
+}
+
+.kdl [hidden] {
+  display: none !important;
+}
+
+.kdl button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.kdl a:focus-visible,
+.kdl button:focus-visible,
+.kdl input:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Phones get .vm, wide screens get .vd. */
+.kdl .vd {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .kdl .vm {
+    display: none;
+  }
+
+  .kdl .vd {
+    display: block;
+  }
+}
+
+.kdl .nav {
+  display: flex;
+}
+
+/* The line under a form after it is used. */
+.kdl .pv-note {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #fff7ed;
+  font: 600 14px var(--rst-geist), system-ui, sans-serif;
+  color: #9a3412;
+}
+
+.kdl input::placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
+
+.kdl button[disabled] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+@keyframes rst-float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes rst-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes rst-scan {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+
+  15%,
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes rst-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.kdl .kdf {
+  animation: rst-float 5s ease-in-out infinite;
+}
+
+.kdl .kdm {
+  animation: rst-marquee 32s linear infinite;
+}
+
+.kdl .kds {
+  animation: rst-scan 3.4s ease-in-out infinite;
+}
+
+.kdl .kdp {
+  animation: rst-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kdl .kdf,
+  .kdl .kdm,
+  .kdl .kds,
+  .kdl .kdp {
+    animation: none;
+  }
+}
+
+/* ── Motion and style layer ─────────────────────────────────────────────── */
+
+/*
+ * Ported from the design file's "Motion + style layer (v2: restrained)".
+ * The markup already carries its class names (rv, mo-...). What changed from
+ * the file: every rule is scoped to this page, keyframes carry an rst- prefix,
+ * and the hidden state of a block waiting to be revealed needs the page script
+ * (.mo-live), so without script everything simply shows.
+ *
+ * The one orchestrated moment is the first screen: its blocks are already
+ * marked revealed (.in) in the markup and play in from @starting-style, so the
+ * entrance runs at first paint, before the page script has loaded.
+ *
+ * Further down the page, motion only explains: ticks draw, figures count,
+ * the process line fills, chat messages arrive, the report lights up.
+ */
+
+.kdl {
+  --e: cubic-bezier(0.16, 1, 0.3, 1);
+  --e2: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+/* Section labels in sentence case, not tracked capitals. */
+.kdl #landing [style*="text-transform: uppercase"],
+.kdl #detail [style*="text-transform: uppercase"] {
+  text-transform: none !important;
+  letter-spacing: -0.005em !important;
+  font-size: 15px !important;
+  font-weight: 650 !important;
+}
+
+/* The header stays at the top on wide screens. */
+@media (min-width: 900px) {
+  html:has(.kdl) {
+    scroll-padding-top: 88px;
+  }
+
+  .kdl .vd > div > header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: #ffffff;
+    transition: box-shadow 0.35s ease;
+  }
+
+  .kdl.mo-scrolled .vd > div > header {
+    box-shadow:
+      0 1px 0 #e5e7eb,
+      0 10px 24px -22px rgba(17, 24, 39, 0.45);
+  }
+}
+
+/* Navigation: an underline under the section in view. */
+.kdl .nav a {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.kdl .nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 2px;
+  border-radius: 2px;
+  background: #f97316;
+  scale: 0 1;
+  transform-origin: 0 50%;
+  transition: scale 0.4s var(--e);
+}
+
+.kdl .nav a:hover,
+.kdl .nav a.cur {
+  color: #111827 !important;
+}
+
+.kdl .nav a.cur::after {
+  scale: 1 1;
+}
+
+/* Controls: quiet colour feedback and a press, nothing floating. */
+.kdl .mo-btn {
+  transition:
+    filter 0.2s ease,
+    scale 0.15s var(--e);
+}
+
+.kdl .mo-btn:active,
+.kdl .mo-round:active {
+  scale: 0.97;
+}
+
+.kdl .mo-round {
+  transition:
+    scale 0.15s var(--e),
+    background-color 0.2s ease;
+}
+
+.kdl .mo-tab {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.kdl .mo-tab span {
+  transition: color 0.3s ease;
+}
+
+.kdl .mo-faq svg {
+  transition: rotate 0.4s var(--e);
+}
+
+.kdl .mo-faq[aria-expanded="true"] svg {
+  rotate: 135deg;
+}
+
+@media (hover: hover) {
+  .kdl .mo-btn:hover {
+    filter: brightness(0.93);
+  }
+
+  .kdl .mo-tab:hover {
+    border-color: #9ca3af !important;
+  }
+
+  .kdl .mo-mq:hover .kdm {
+    animation-play-state: paused;
+  }
+}
+
+/* The recommended level. */
+.kdl [style*="var(--lb"] {
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.5s ease;
+}
+
+.kdl .mo-rec {
+  box-shadow: 0 22px 44px -30px rgba(194, 65, 12, 0.7);
+}
+
+/* The running list of what we do fades at both ends. */
+.kdl .mo-mq {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.kdl [data-t^="c"] {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hero slider: the indicator of the current slide is its clock. */
+.kdl .mo-dot {
+  position: relative;
+  overflow: hidden;
+  transition: width 0.5s var(--e);
+}
+
+.kdl .mo-on > .mo-dot {
+  width: 52px !important;
+  background: #e7b98a !important;
+}
+
+.kdl .mo-on > .mo-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #111827;
+  transform-origin: 0 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kdl .kdp {
+    animation: none;
+    position: relative;
+  }
+
+  .kdl .kdp::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    animation: rst-mo-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .kdl .mo-on > .mo-dot::after {
+    animation: rst-mo-prog 5s linear both;
+  }
+
+  .kdl #hero-slider:hover .mo-dot::after,
+  .kdl #hero-slider:focus-within .mo-dot::after {
+    animation-play-state: paused;
+  }
+
+  .kdl .pv-note {
+    animation: rst-mo-up 0.4s var(--e) both;
+  }
+
+  /* How a block arrives. */
+  .kdl .rv {
+    transition:
+      opacity 0.7s var(--e) var(--d, 0ms),
+      translate 0.9s var(--e) var(--d, 0ms),
+      scale 1s var(--e) var(--d, 0ms);
+  }
+
+  .kdl .rv.done {
+    transition: none;
+  }
+
+  .kdl .rv.w .wd {
+    display: inline-block;
+    transition:
+      opacity 0.6s var(--e),
+      translate 0.8s var(--e);
+    transition-delay: calc(var(--d, 0ms) + var(--i, 0) * 55ms);
+  }
+
+  .kdl .rv.mo-stage > * {
+    transition:
+      opacity 0.8s var(--e),
+      translate 1.1s var(--e);
+    transition-delay: calc(var(--d, 0ms) + 200ms + var(--k, 0) * 140ms);
+  }
+
+  .kdl .mo-stage > :nth-child(2) {
+    --k: 1;
+  }
+
+  .kdl .mo-stage > :nth-child(3) {
+    --k: 2;
+  }
+
+  /* A new slide comes up in layers. */
+  .kdl .in [data-if^="h"] > div > :nth-child(2) {
+    --k: 1;
+  }
+
+  .kdl .in [data-if^="h"] > div > :nth-child(3) {
+    --k: 2;
+  }
+
+  .kdl .in [data-if^="h"] > div > :nth-child(4) {
+    --k: 3;
+  }
+
+  .kdl .in [data-if^="h"] > div > * {
+    animation: rst-mo-up 0.9s var(--e) both;
+    animation-delay: calc(var(--d, 0ms) + var(--k, 0) * 120ms);
+  }
+
+  /* Explanatory reveals: they show something happening. */
+  .kdl .rv .mo-sub {
+    transition: opacity 0.5s ease;
+    transition-delay: calc(var(--d, 0ms) + 300ms + var(--ri, 0) * 260ms);
+  }
+
+  .kdl .rv .mo-msg {
+    transition:
+      opacity 0.4s ease,
+      scale 0.5s var(--spring),
+      translate 0.5s var(--e);
+    transition-delay: calc(var(--d, 0ms) + 300ms + var(--ri, 0) * 800ms);
+  }
+
+  .kdl .rv path.mo-chk {
+    stroke-dasharray: 1 1.3;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.5s var(--e2);
+    transition-delay: calc(var(--d, 0ms) + 150ms + var(--ci, 0) * 60ms);
+  }
+
+  .kdl .mo-line {
+    background-image: linear-gradient(#f97316, #f97316) !important;
+    background-repeat: no-repeat !important;
+    background-size: 100% 100% !important;
+    transition: background-size 1s var(--e2);
+    transition-delay: calc(var(--d, 0ms) + 250ms);
+  }
+
+  /* Waiting to be scrolled to. Only once the page script is running, so the
+     page never stays hidden without it. */
+  .kdl.mo-live .rv:not(.in, .w, .q) {
+    opacity: 0;
+    translate: 0 14px;
+  }
+
+  .kdl.mo-live .rv.c:not(.in) {
+    scale: 0.985;
+    translate: 0 22px;
+  }
+
+  .kdl.mo-live .rv.w:not(.in) .wd {
+    opacity: 0;
+    translate: 0 0.35em;
+  }
+
+  .kdl.mo-live .rv.mo-stage:not(.in) > * {
+    opacity: 0;
+    translate: 0 40px;
+  }
+
+  .kdl.mo-live .rv:not(.in) .mo-sub {
+    opacity: 0;
+  }
+
+  .kdl.mo-live .rv:not(.in) .mo-msg {
+    opacity: 0;
+    scale: 0.9;
+    translate: 0 6px;
+  }
+
+  .kdl.mo-live .rv:not(.in) path.mo-chk {
+    stroke-dashoffset: 1.1;
+  }
+
+  .kdl.mo-live .rv:not(.in) .mo-line {
+    background-size: 100% 0% !important;
+  }
+
+  /* The first screen plays in at first paint. */
+  @starting-style {
+    .kdl .rv.in:not(.w, .q, .done) {
+      opacity: 0;
+      translate: 0 14px;
+    }
+
+    .kdl .rv.c.in:not(.done) {
+      scale: 0.985;
+      translate: 0 22px;
+    }
+
+    .kdl .rv.w.in:not(.done) .wd {
+      opacity: 0;
+      translate: 0 0.35em;
+    }
+
+    .kdl .rv.mo-stage.in:not(.done) > * {
+      opacity: 0;
+      translate: 0 40px;
+    }
+  }
+
+  /* Opening a demo again replays its entrance from the start. */
+  .kdl .mo-reset .rv,
+  .kdl .mo-reset .rv * {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  /* Responses to a click: show what changed. */
+  .kdl.mo-live [data-if^="s"] > * > :nth-child(2) {
+    --k: 1;
+  }
+
+  .kdl.mo-live [data-if^="s"] > * > :nth-child(3) {
+    --k: 2;
+  }
+
+  .kdl.mo-live [data-if^="s"] > * > * {
+    animation: rst-mo-up 0.6s var(--e) both;
+    animation-delay: calc(var(--k, 0) * 80ms);
+  }
+
+  .kdl.mo-live [data-if^="s"] > div {
+    animation: rst-mo-tint 0.6s ease both;
+  }
+
+  .kdl.mo-live [data-if^="s"] > article > :first-child {
+    animation-name: rst-mo-up, rst-mo-tint;
+  }
+
+  .kdl.mo-live [data-if^="b"] > * {
+    animation: rst-mo-fade 0.4s ease both;
+  }
+
+  .kdl.mo-live [data-if^="l"] > span {
+    animation: rst-mo-pop 0.45s var(--spring) both;
+  }
+
+  .kdl.mo-live [data-if^="l"] > div {
+    animation: rst-mo-fade 0.4s ease both;
+  }
+}
+
+/* A thin line under the header shows how far down the page you are. */
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+    .kdl .vd > div > header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: #f97316;
+      transform-origin: 0 50%;
+      scale: 0 1;
+      animation: rst-mo-sp linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes rst-mo-sp {
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes rst-mo-ping {
+  0% {
+    scale: 1;
+    opacity: 0.6;
+  }
+
+  80%,
+  100% {
+    scale: 2.6;
+    opacity: 0;
+  }
+}
+
+@keyframes rst-mo-prog {
+  from {
+    scale: 0 1;
+  }
+
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes rst-mo-up {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+@keyframes rst-mo-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rst-mo-pop {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+
+@keyframes rst-mo-tint {
+  from {
+    background-color: var(--mo-prev-tint);
+  }
+}
+
+/* Opening and closing a demo. */
+@keyframes rst-mo-vt-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes rst-mo-vt-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+html:has(.kdl)::view-transition-old(root) {
+  animation: rst-mo-vt-out 0.2s ease both;
+}
+
+html:has(.kdl)::view-transition-new(root) {
+  animation: rst-mo-vt-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media print {
+  .kdl .rv,
+  .kdl .rv *,
+  .kdl .wd {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+  }
+}
